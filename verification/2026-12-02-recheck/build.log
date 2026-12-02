@@ -1,0 +1,48 @@
+Proof 7c7a362c0f426ddb3e55e9e43a5a51f859a4e0ca
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Verified each git package commit against lake-manifest.json.
+Command: lake --wfail build
+✔ [962/965] Built Erdos1173 (4.2s)
+ℹ [964/965] Built StatementAudit (3.5s)
+info: StatementAudit.lean:34:0: Erdos1173.erdos_1173_counterexample : GCH →
+  ∃ f,
+    Erdos1173.IsSetMapping f ∧
+      ∀ (Y : Set.{0} Erdos1173.Domain),
+        Erdos1173.IsFreeSet f Y → Ne.{2} (mk.{0} ↑Y) (aleph.{0} (HAdd.hAdd.{1, 1, 1} omega0.{0} 1))
+info: StatementAudit.lean:35:0: Erdos1173.erdos_1173_negative : GCH →
+  ¬∀ (f : Erdos1173.Domain → Set Erdos1173.Domain),
+      Erdos1173.IsSetMapping f → ∃ Y, Erdos1173.IsFreeSet f Y ∧ #↑Y = ℵ_ (ω + 1)
+info: StatementAudit.lean:36:0: StatementAudit.original_statement_bridge : StatementAudit.OriginalCounterexample
+info: StatementAudit.lean:37:0: def Cardinal.GCH : Prop :=
+∀ (o : Ordinal.{0}), 2 ^ ℵ_ o = ℵ_ (Order.succ o)
+info: StatementAudit.lean:38:0: def Erdos1173.IsSetMapping : (Erdos1173.Domain → Set Erdos1173.Domain) → Prop :=
+fun f =>
+  (∀ (α : Erdos1173.Domain), α ∉ f α) ∧
+    (∀ (α : Erdos1173.Domain), #↑(f α) ≤ ℵ_ ω) ∧ ∀ (α β : Erdos1173.Domain), α ≠ β → #↑(f α ∩ f β) < ℵ_ ω
+info: StatementAudit.lean:39:0: def Erdos1173.IsFreeSet : (Erdos1173.Domain → Set Erdos1173.Domain) → Set Erdos1173.Domain → Prop :=
+fun f Y => ∀ α ∈ Y, ∀ β ∈ Y, α ≠ β → β ∉ f α
+info: StatementAudit.lean:40:0: def StatementAudit.OriginalCounterexample : Prop :=
+(∀ (o : Ordinal.{0}), 2 ^ ℵ_ o = ℵ_ (Order.succ o)) →
+  ∃ f,
+    (∀ (a : (ω_ (ω + 1)).ToType), a ∉ f a) ∧
+      (∀ (a : (ω_ (ω + 1)).ToType), #↑(f a) ≤ ℵ_ ω) ∧
+        (∀ (a b : (ω_ (ω + 1)).ToType), a ≠ b → #↑(f a ∩ f b) < ℵ_ ω) ∧
+          ∀ (Y : Set (ω_ (ω + 1)).ToType), #↑Y = ℵ_ (ω + 1) → ∃ a ∈ Y, ∃ b ∈ Y, a ≠ b ∧ b ∈ f a
+info: StatementAudit.lean:41:0: theorem Erdos1173.erdos_1173_counterexample : GCH →
+  ∃ f, Erdos1173.IsSetMapping f ∧ ∀ (Y : Set Erdos1173.Domain), Erdos1173.IsFreeSet f Y → #↑Y ≠ ℵ_ (ω + 1) :=
+fun h =>
+  Exists.intro (Erdos1173.counterexample h)
+    ⟨Erdos1173.counterexample_isSetMapping h, Erdos1173.counterexample_no_large_free_set h⟩
+info: StatementAudit.lean:42:0: theorem Erdos1173.erdos_1173_negative : GCH →
+  ¬∀ (f : Erdos1173.Domain → Set Erdos1173.Domain),
+      Erdos1173.IsSetMapping f → ∃ Y, Erdos1173.IsFreeSet f Y ∧ #↑Y = ℵ_ (ω + 1) :=
+fun h hp =>
+  Exists.casesOn (Erdos1173.erdos_1173_counterexample h) fun f h =>
+    And.casesOn h fun hf hn => Exists.casesOn (hp f hf) fun Y h => And.casesOn h fun hYfree hYcard => hn Y hYfree hYcard
+info: StatementAudit.lean:43:0: 'Erdos1173.counterexample_isSetMapping' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StatementAudit.lean:44:0: 'Erdos1173.counterexample_no_large_free_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StatementAudit.lean:45:0: 'Erdos1173.erdos_1173_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StatementAudit.lean:46:0: 'Erdos1173.erdos_1173_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StatementAudit.lean:47:0: 'StatementAudit.original_statement_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (965 jobs).
+Build exit 0. All five axiom audits passed.
